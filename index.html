@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffffff">
+  <title>marvin wtf — Product designer &amp; Framer developer</title>
+  <meta name="description" content="marvin wtf is a product designer and Framer developer turning complex ideas into simple, enjoyable experiences across web and mobile.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D0D0D'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E7524E'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Clash Display (Bold) for the intro name only -->
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ Intro screen (plays once, then slides away) ============ -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <p class="splash-name"><span class="splash-word"><span class="splash-char" style="--n:0">M</span><span class="splash-char" style="--n:1">a</span><span class="splash-char" style="--n:2">r</span><span class="splash-char" style="--n:3">v</span><span class="splash-char" style="--n:4">i</span><span class="splash-char" style="--n:5">n</span></span><span class="splash-gap"> </span><span class="splash-word"><span class="splash-char" style="--n:6">I</span><span class="splash-char" style="--n:7">b</span><span class="splash-char" style="--n:8">o</span><span class="splash-char" style="--n:9">k</span></span></p>
+    <p class="splash-role">Product designer &amp; Framer developer</p>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Nav (no logo) ============ -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#/about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <!-- Opens the CV preview below. Keep resume.pdf next to index.html: it is the fallback if JavaScript is off -->
+      <a class="btn" id="resume-link" href="resume.pdf" target="_blank" rel="noopener" aria-haspopup="dialog">Resume</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Hero + interactive ID card ============ -->
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <div class="hero-meta">
+            <p class="hero-label">Product designer &amp; Framer developer</p>
+            <p class="status-chip"><span class="status-dot" aria-hidden="true"></span>Available for new projects</p>
+          </div>
+
+          <h1>
+            <img class="hero-tag" src="logos/who.webp" alt="" width="995" height="447" draggable="false" aria-hidden="true">
+            I design products that make everyday life easier.
+          </h1>
+
+          <p class="hero-intro">
+            Hi, I’m marvin. I design &amp; engineer software products.<br>
+            I genuinely enjoy building software with fun micro-interactions &amp; an ambitious team.
+            in my little time, I’ve designed for fintechs, startups, side projects, failed projects
+            and a few things that worked surprisingly well
+          </p>
+
+          <a class="text-link" href="#projects">See selected work <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <!-- Interactive ID card: hangs from a lanyard, drag it to swing it -->
+        <div class="stage" id="badge-stage">
+          <!-- Little stickers tucked behind the card (decorative) -->
+          <div class="stickers" aria-hidden="true">
+            <img class="sticker sticker--cass"   src="stickers/cass.webp"   alt="" width="592" height="508" draggable="false">
+            <img class="sticker sticker--home"   src="stickers/home.webp"   alt="" width="450" height="370" draggable="false">
+            <img class="sticker sticker--office" src="stickers/office.webp" alt="" width="376" height="372" draggable="false">
+            <img class="sticker sticker--pad"    src="stickers/pad.webp"    alt="" width="440" height="389" draggable="false">
+          </div>
+
+          <svg class="strap" aria-hidden="true" focusable="false">
+            <path id="strap-ribbon" class="strap-ribbon" d=""></path>
+            <path id="strap-stitch" class="strap-stitch" d=""></path>
+            <path id="strap-ribbon-b" class="strap-ribbon" d=""></path>
+            <path id="strap-stitch-b" class="strap-stitch" d=""></path>
+          </svg>
+          <span class="hook" aria-hidden="true"></span>
+
+          <article class="badge" id="badge" tabindex="0" role="group"
+                   aria-label="marvin wtf ID card. Drag it to swing it, or focus it and use the left and right arrow keys.">
+            <span class="badge-clip" aria-hidden="true"></span>
+            <span class="badge-hole badge-hole--l" aria-hidden="true"></span>
+            <span class="badge-hole badge-hole--r" aria-hidden="true"></span>
+
+
+            <div class="badge-sheet">
+              <div class="badge-photo">
+                <img src="portrait.jpg"
+                     alt="Portrait of marvin wtf"
+                     width="264" height="230" draggable="false" decoding="async">
+              </div>
+  
+              <div class="badge-body">
+                <p class="badge-name">marvin wtf</p>
+                <p class="badge-role">Product designer &amp; Framer developer</p>
+                <p class="badge-shipped"><span>Shipped at</span> Novac Payment · Product 7 · Gopaddi</p>
+              </div>
+  
+              <ul class="badge-tags">
+                <li class="tag">Web &amp; mobile</li>
+                <li class="tag tag-live"><span class="tag-dot" aria-hidden="true"></span>Available</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- Logo marquee: two identical lists (each longer than any screen) so the loop is seamless -->
+      <div class="logos" aria-label="Brands and projects I've worked with">
+        <div class="logos-track">
+          <ul class="logos-list"><li class="logo-item"><img src="logos/novac.svg" alt="Novac Payment" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="Frost" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="Product 7" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="Gopaddi" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="Goop" height="34" draggable="false"></li><li class="logo-item"><img src="logos/novac.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/novac.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/novac.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/novac.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/novac.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="" height="34" draggable="false"></li></ul>
+          <ul class="logos-list" aria-hidden="true"><li class="logo-item"><img src="logos/novac.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/novac.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/novac.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/novac.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/novac.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/novac.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/frost.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/product7.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/gopaddi.svg" alt="" height="34" draggable="false"></li><li class="logo-item"><img src="logos/goop.svg" alt="" height="34" draggable="false"></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Selected work: overlapping scroll cards ============ -->
+    <section class="works" id="projects">
+      <div class="container">
+        <h2 class="works-title">Selected work</h2>
+
+        <div class="works-list">
+          <div class="work" style="--i:0">
+            <article class="work-card" style="--c:#E7524E" aria-label="Project 1 (placeholder)">
+              <a class="work-media" href="https://www.novacpayment.com/novacpayment" target="_blank" rel="noopener" aria-label="View the Novac Payment project (opens novacpayment.com)">
+                <img class="work-shot" style="--w:114%;--t:13%" src="work/novac.webp" alt="Preview of the Novac Payment website" width="1362" height="859" draggable="false">
+                <span class="work-view" aria-hidden="true">View<br>↗</span>
+              </a>
+              <div class="work-info">
+                <header class="work-head">
+                  <span class="work-logo work-logo--img" aria-hidden="true"><img src="logos/novac-mark.svg" alt="" width="47" height="49"></span>
+                  <div class="work-who">
+                    <p class="work-company">Novac Payment</p>
+                    <p class="work-role">Senior product designer</p>
+                  </div>
+                  <p class="work-years">2022–2025</p>
+                </header>
+                <p class="work-status"><span class="work-status-dot" aria-hidden="true"></span>Placeholder status</p>
+                <h3 class="work-title">Designing a product people love, end to end</h3>
+                <p class="work-desc">A short summary of the project goes here: the problem, the people it was built for, and what changed once it shipped.</p>
+                <footer class="work-foot">
+                  <dl class="work-stats">
+                    <div><dt>↓30%</dt><dd>Support tickets</dd></div>
+                    <div><dt>28→52%</dt><dd>Monthly usage</dd></div>
+                  </dl>
+                  <a class="work-go" href="https://www.novacpayment.com/novacpayment" target="_blank" rel="noopener" aria-label="View the Novac Payment project">→</a>
+                </footer>
+              </div>
+            </article>
+          </div>
+          <div class="work" style="--i:1">
+            <article class="work-card" style="--c:#0D0D0D" aria-label="Project 2 (placeholder)">
+              <a class="work-media" href="https://www.gopaddi.com/en" target="_blank" rel="noopener" aria-label="View the Gopaddi project (opens gopaddi.com)">
+                <img class="work-shot" style="--w:138%;--t:11%" src="work/gopaddi.webp" alt="Preview of the Gopaddi website" width="1732" height="887" draggable="false">
+                <span class="work-view" aria-hidden="true">View<br>↗</span>
+              </a>
+              <div class="work-info">
+                <header class="work-head">
+                  <span class="work-logo work-logo--fill" aria-hidden="true"><img src="logos/gopaddi.svg" alt="" width="44" height="45"></span>
+                  <div class="work-who">
+                    <p class="work-company">Gopaddi</p>
+                    <p class="work-role">Lead designer</p>
+                  </div>
+                  <p class="work-years">2021–2022</p>
+                </header>
+                <p class="work-status"><span class="work-status-dot" aria-hidden="true"></span>Placeholder status</p>
+                <h3 class="work-title">Turning a messy workflow into one simple screen</h3>
+                <p class="work-desc">This is filler copy. It will be replaced with the real story: the brief, the decisions along the way and the result.</p>
+                <footer class="work-foot">
+                  <dl class="work-stats">
+                    <div><dt>↑2.4×</dt><dd>Faster onboarding</dd></div>
+                    <div><dt>4.8★</dt><dd>App store rating</dd></div>
+                  </dl>
+                  <a class="work-go" href="https://www.gopaddi.com/en" target="_blank" rel="noopener" aria-label="View the Gopaddi project">→</a>
+                </footer>
+              </div>
+            </article>
+          </div>
+          <div class="work" style="--i:2">
+            <article class="work-card" style="--c:#E7E4DD" aria-label="Project 3 (placeholder)">
+              <a class="work-media" href="https://product7.io/" target="_blank" rel="noopener" aria-label="View the Product 7 project (opens product7.io)">
+                <img class="work-shot" style="--w:138%;--t:11%" src="work/product7.webp" alt="Preview of the Product 7 customer inbox" width="1278" height="694" draggable="false">
+                <span class="work-view" aria-hidden="true">View<br>↗</span>
+              </a>
+              <div class="work-info">
+                <header class="work-head">
+                  <span class="work-logo work-logo--img" aria-hidden="true"><img class="work-logo-icon" src="logos/product7-mark.webp" alt="" width="192" height="192"></span>
+                  <div class="work-who">
+                    <p class="work-company">Product 7</p>
+                    <p class="work-role">Product designer</p>
+                  </div>
+                  <p class="work-years">2020–2021</p>
+                </header>
+                <p class="work-status"><span class="work-status-dot" aria-hidden="true"></span>Placeholder status</p>
+                <h3 class="work-title">A calmer way to move money across borders</h3>
+                <p class="work-desc">Placeholder text for now. Here we will cover the challenge, the approach and the numbers that mattered most.</p>
+                <footer class="work-foot">
+                  <dl class="work-stats">
+                    <div><dt>↓45%</dt><dd>Drop-off at checkout</dd></div>
+                    <div><dt>12→31%</dt><dd>Weekly activation</dd></div>
+                  </dl>
+                  <a class="work-go" href="https://product7.io/" target="_blank" rel="noopener" aria-label="View the Product 7 project">→</a>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Case studies ============ -->
+    <section class="cases" id="case-studies" aria-labelledby="cases-title">
+      <div class="container">
+        <h2 class="works-title" id="cases-title">Case studies</h2>
+        <p class="cs-intro">these are solutions to problems from my early design years. i haven't reworked any because they show me how far i've come with this design career</p>
+
+        <ul class="cs-grid">
+          <li class="cs-card">
+            <div class="cs-media"><img src="work/ile.webp" alt="Ile case study: taking the stress off house hunting in the city of Lagos" width="1515" height="822" loading="lazy" decoding="async"></div>
+            <h3 class="cs-title">Ile</h3>
+            <p class="cs-desc">This case study is centered on the struggles of finding an apartment in Lagos state, Nigeria and a feasible solution. i was responsible for everything</p>
+            <a class="cs-link" href="https://www.behance.net/gallery/164458099/Ile-A-Case-Study-based-on-Lagos-house-hunting" target="_blank" rel="noopener noreferrer" aria-label="See full study of Ile on Behance (opens in a new tab)">see full study</a>
+          </li>
+          <li class="cs-card">
+            <div class="cs-media"><img src="work/aktc.webp" alt="AKTC mobile app case study: Akwaibom State Transport Company" width="1635" height="865" loading="lazy" decoding="async"></div>
+            <h3 class="cs-title">AKTC mobile app</h3>
+            <p class="cs-desc">my very first case study. i noticed a big problem for the Akwaibom transport company and attempted to solve it. the design isn't reworked because it stands to remind me of how i started approaching real world problems</p>
+            <a class="cs-link" href="https://www.behance.net/gallery/126407339/Case-Study-for-a-Transport-App" target="_blank" rel="noopener noreferrer" aria-label="See full study of the AKTC mobile app on Behance (opens in a new tab)">see full study</a>
+          </li>
+          <li class="cs-card">
+            <div class="cs-media cs-media--fit" style="--bg:#F6FCFE"><img src="work/tradax.webp" alt="Tradax Wallet UX case study for a decentralized mobile wallet exchange" width="1662" height="791" loading="lazy" decoding="async"></div>
+            <h3 class="cs-title">Tradax Wallet</h3>
+            <p class="cs-desc">ux case study for a decentralized mobile wallet exchange</p>
+            <a class="cs-link" href="https://www.behance.net/gallery/166490029/Tradax-Wallet-Mini-Case-Study-On-DEX-Platforms" target="_blank" rel="noopener noreferrer" aria-label="See full study of Tradax Wallet on Behance (opens in a new tab)">see full study</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Framer projects ============ -->
+    <section class="framer" id="framer" aria-labelledby="framer-title">
+      <div class="container">
+        <h2 class="works-title" id="framer-title">Framer projects</h2>
+        <p class="cs-intro">these are projects i tried my hands on after learning to use the software</p>
+
+        <ul class="fp-grid">
+          <li class="fp-card">
+            <div class="fp-media" style="--c:#0A0610"><img src="work/unboxed.webp" alt="Unboxed TV: watch movies together, from anywhere" width="1512" height="1049" loading="lazy" decoding="async"></div>
+            <div class="fp-head">
+              <h3 class="fp-title">Unboxed TV</h3>
+              <a class="fp-live" href="https://strange-feel-375141.framer.app/" target="_blank" rel="noopener noreferrer" aria-label="Unboxed TV, live site (opens in a new tab)">Live</a>
+            </div>
+            <p class="fp-desc">this is a one page side project of a movie streaming site built with figma and framer</p>
+          </li>
+          <li class="fp-card">
+            <div class="fp-media" style="--c:#F4F4E6"><img src="work/frost.webp" alt="Frost: freaking delicious protein and caffeine drink" width="1512" height="982" loading="lazy" decoding="async"></div>
+            <div class="fp-head">
+              <h3 class="fp-title">Frost</h3>
+              <a class="fp-live" href="https://framer.com/projects/Frost-2-0--39wNcZ1H1geFYWH2Pc0U-hmbEu?node=augiA20Il" target="_blank" rel="noopener noreferrer" aria-label="Frost, live site (opens in a new tab)">Live</a>
+            </div>
+            <p class="fp-desc">a one page side project for a beverage store using figma and framer</p>
+          </li>
+          <li class="fp-card">
+            <div class="fp-media" style="--c:#0B0414"><img src="work/goop.webp" alt="Goop: Deploy faster, pay local, a SaaS product landing page" width="1512" height="1040" loading="lazy" decoding="async"></div>
+            <div class="fp-head">
+              <h3 class="fp-title">Goop</h3>
+              <a class="fp-live" href="https://adorable-contributors-741450.framer.app/glee" target="_blank" rel="noopener noreferrer" aria-label="Goop, live site (opens in a new tab)">Live</a>
+            </div>
+            <p class="fp-desc">old SaaS product. this project was fun to build with figma and framer</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Testimonials ============ -->
+    <section class="testi" id="testimonials" aria-labelledby="testi-title">
+      <div class="container">
+        <p class="t-eyebrow" id="testi-title"><span aria-hidden="true"></span>Testimonials</p>
+
+        <svg class="t-mark" viewBox="0 0 48 36" width="48" height="36" aria-hidden="true"><path fill="currentColor" d="M0 36V17.4C0 7.2 5.2 1.2 14 0l2.2 5.6C11.2 7 9.2 10 9 14.4h8.4V36H0Zm27.6 0V17.4C27.6 7.2 32.8 1.2 41.6 0l2.2 5.6c-5 1.4-7 4.4-7.2 8.8H45V36H27.6Z" transform="skewX(-8) translate(4 0)"/></svg>
+
+        <ul class="t-quotes">
+          <li class="t-quote is-active" id="t-q0" role="tabpanel" aria-labelledby="t-a0">
+            <p>favorite thing about him is he never settles for just one idea, he always tries to deliver <em>multiple creative directions</em></p>
+          </li>
+          <li class="t-quote" id="t-q1" role="tabpanel" aria-labelledby="t-a1" aria-hidden="true">
+            <p>Marvin designs and builds, so what we approved in Figma is <em>exactly what shipped</em>.</p>
+          </li>
+          <li class="t-quote" id="t-q2" role="tabpanel" aria-labelledby="t-a2" aria-hidden="true">
+            <p>The small details and micro-interactions made our product <em>feel finished from day one</em>.</p>
+          </li>
+          <li class="t-quote" id="t-q3" role="tabpanel" aria-labelledby="t-a3" aria-hidden="true">
+            <p>Calm under tight deadlines, and always <em>a step ahead of the next question</em>.</p>
+          </li>
+          <li class="t-quote" id="t-q4" role="tabpanel" aria-labelledby="t-a4" aria-hidden="true">
+            <p>A designer who thinks like a founder and <em>cares about the outcome</em>.</p>
+          </li>
+        </ul>
+
+        <div class="t-bar">
+          <div class="t-avatars" role="tablist" aria-label="Choose a testimonial">
+            <button class="t-avatar is-active" type="button" role="tab" id="t-a0" aria-controls="t-q0" aria-selected="true" aria-label="Testimonial 1"><span aria-hidden="true">AB</span></button>
+            <button class="t-avatar" type="button" role="tab" id="t-a1" aria-controls="t-q1" aria-selected="false" aria-label="Testimonial 2" tabindex="-1"><span aria-hidden="true">CD</span></button>
+            <button class="t-avatar" type="button" role="tab" id="t-a2" aria-controls="t-q2" aria-selected="false" aria-label="Testimonial 3" tabindex="-1"><span aria-hidden="true">EF</span></button>
+            <button class="t-avatar" type="button" role="tab" id="t-a3" aria-controls="t-q3" aria-selected="false" aria-label="Testimonial 4" tabindex="-1"><span aria-hidden="true">GH</span></button>
+            <button class="t-avatar" type="button" role="tab" id="t-a4" aria-controls="t-q4" aria-selected="false" aria-label="Testimonial 5" tabindex="-1"><span aria-hidden="true">IJ</span></button>
+          </div>
+          <ul class="t-people" aria-live="polite">
+            <li class="t-person is-active">
+              <strong>Client Name</strong><span>Role, Company</span>
+            </li>
+            <li class="t-person" aria-hidden="true">
+              <strong>Client Name</strong><span>Role, Company</span>
+            </li>
+            <li class="t-person" aria-hidden="true">
+              <strong>Client Name</strong><span>Role, Company</span>
+            </li>
+            <li class="t-person" aria-hidden="true">
+              <strong>Client Name</strong><span>Role, Company</span>
+            </li>
+            <li class="t-person" aria-hidden="true">
+              <strong>Client Name</strong><span>Role, Company</span>
+            </li>
+          </ul>
+          <div class="t-nav">
+            <span class="t-count" aria-hidden="true"><b data-t-now>01</b> / 05</span>
+            <button class="t-btn" type="button" data-t-prev aria-label="Previous testimonial">←</button>
+            <button class="t-btn" type="button" data-t-next aria-label="Next testimonial">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ One last thing ============ -->
+    <section class="snaps" id="one-last-thing" aria-labelledby="snaps-title">
+      <div class="container">
+        <h2 class="works-title" id="snaps-title">One last thing</h2>
+        <p class="snaps-intro">a few snap shots of projects on my <a href="https://www.behance.net/marvinthe6th" target="_blank" rel="noopener noreferrer">behance</a></p>
+
+        <div class="show" data-show>
+          <div class="show-stage">
+          <article class="show-slide is-active" aria-label="Project 1 of 6">
+            <div class="show-info">
+              <p class="show-label"><span aria-hidden="true">✧</span> Project</p>
+              <p class="show-count" aria-hidden="true"><b>01</b><span>/06</span></p>
+              <h3 class="show-title">Wrapup</h3>
+              <p class="show-tag">Mobile app</p>
+              <p class="show-desc">Mobile app screens for a personalised news timeline, from picking topics to a swipeable feed.</p>
+            </div>
+            <a class="snap-media show-media" href="https://www.behance.net/gallery/216204123/Wrap-Up-app-concept" target="_blank" rel="noopener noreferrer" aria-label="View Wrapup on Behance (opens in a new tab)"><img src="work/wrapup.webp" alt="Wrapup: mobile app screens for a personalised news timeline" width="1647" height="1235" loading="lazy" decoding="async"><span class="snap-view" aria-hidden="true">View</span></a>
+            <div class="show-notes">
+              <div class="show-note"><h4>The brief</h4><p>A mobile app for current happenings in different fields</p></div>
+              <div class="show-note"><h4>What I did</h4><p>responsible for the design and interaction</p></div>
+              <div class="show-note"><h4>The result</h4><p><a href="https://www.behance.net/gallery/216204123/Wrap-Up-app-concept" target="_blank" rel="noopener noreferrer">see on behance</a></p></div>
+            </div>
+          </article>
+          <article class="show-slide" aria-hidden="true" aria-label="Project 2 of 6: Video game interaction">
+            <div class="show-info">
+              <p class="show-label"><span aria-hidden="true">✧</span> Project</p>
+              <p class="show-count" aria-hidden="true"><b>02</b><span>/06</span></p>
+              <h3 class="show-title">Video game interaction</h3>
+              <p class="show-tag">Figma prototype</p>
+              <p class="show-desc">A Figma design and prototype that reenacts a video game selection sequence.</p>
+            </div>
+            <a class="snap-media show-media" href="https://www.behance.net/marvinthe6th" target="_blank" rel="noopener noreferrer" aria-label="View Video game interaction on Behance (opens in a new tab)" style="background:#030303"><img src="work/videogame.webp" alt="Video game interaction: a Figma prototype of a game selection screen with a Grand Theft Auto cover and a row of game thumbnails" width="1600" height="823" loading="lazy" decoding="async"><span class="snap-view" aria-hidden="true">View</span></a>
+            <div class="show-notes">
+              <div class="show-note"><h4>The brief</h4><p>Interaction design</p></div>
+              <div class="show-note"><h4>What I did</h4><p>Entire design and interaction</p></div>
+              <div class="show-note"><h4>The result</h4><p><a href="https://www.behance.net/marvinthe6th" target="_blank" rel="noopener noreferrer">see on behance</a></p></div>
+            </div>
+          </article>
+          <article class="show-slide" aria-hidden="true" aria-label="Project 3 of 6">
+            <div class="show-info">
+              <p class="show-label"><span aria-hidden="true">✧</span> Project</p>
+              <p class="show-count" aria-hidden="true"><b>03</b><span>/06</span></p>
+              <h3 class="show-title">Expense tracker screens</h3>
+              <p class="show-tag">Mobile app</p>
+              <p class="show-desc">Budget screens to track your spending, with account balances, a weekly expenses chart and a full transaction list.</p>
+            </div>
+            <a class="snap-media show-media" href="https://www.behance.net/marvinthe6th" target="_blank" rel="noopener noreferrer" aria-label="View Expense tracker screens on Behance (opens in a new tab)" style="background:#FFFFFF"><img src="work/expense.webp" alt="Expense tracker screens: a dark mobile budget app showing account balances, a weekly expenses chart and a list of transactions" width="636" height="572" loading="lazy" decoding="async"><span class="snap-view" aria-hidden="true">View</span></a>
+            <div class="show-notes">
+              <div class="show-note"><h4>The brief</h4><p>budget tracking screen</p></div>
+              <div class="show-note"><h4>What I did</h4><p>research and design</p></div>
+              <div class="show-note"><h4>The result</h4><p><a href="https://www.behance.net/marvinthe6th" target="_blank" rel="noopener noreferrer">see on behance</a></p></div>
+            </div>
+          </article>
+          <article class="show-slide" aria-hidden="true" aria-label="Project 4 of 6">
+            <div class="show-info">
+              <p class="show-label"><span aria-hidden="true">✧</span> Project</p>
+              <p class="show-count" aria-hidden="true"><b>04</b><span>/06</span></p>
+              <h3 class="show-title">Swish Pay</h3>
+              <p class="show-tag">Fintech landing page</p>
+              <p class="show-desc">A landing page for a money transfer app, built around quick and easy international transactions.</p>
+            </div>
+            <a class="snap-media show-media" href="https://www.behance.net/marvinthe6th" target="_blank" rel="noopener noreferrer" aria-label="View Swish Pay on Behance (opens in a new tab)" style="background:#FCFFF8"><img src="work/swish.webp" alt="Swish Pay: a fintech landing page with the headline International Transactions Are Quick And Easy With Swish Pay and a row of app screens" width="1437" height="865" loading="lazy" decoding="async"><span class="snap-view" aria-hidden="true">View</span></a>
+            <div class="show-notes">
+              <div class="show-note"><h4>The brief</h4><p>Add the brief for this project.</p></div>
+              <div class="show-note"><h4>What I did</h4><p>Add what you did on this project.</p></div>
+              <div class="show-note"><h4>The result</h4><p>Add the outcome of this project.</p></div>
+            </div>
+          </article>
+          <article class="show-slide" aria-hidden="true" aria-label="Project 5 of 6: Retro">
+            <div class="show-info">
+              <p class="show-label"><span aria-hidden="true">✧</span> Project</p>
+              <p class="show-count" aria-hidden="true"><b>05</b><span>/06</span></p>
+              <h3 class="show-title">Retro</h3>
+              <p class="show-tag">Mobile app</p>
+              <p class="show-desc">Music cover art screens reimagined, with a cassette-inspired design for a music app.</p>
+            </div>
+            <a class="snap-media show-media" href="https://www.behance.net/marvinthe6th" target="_blank" rel="noopener noreferrer" aria-label="View Retro on Behance (opens in a new tab)" style="background:#071126"><img src="work/retro.webp" alt="Retro: music cover art screens reimagined, two phone screens showing a cassette-tape cover and a vinyl-style cover" width="1392" height="763" loading="lazy" decoding="async"><span class="snap-view" aria-hidden="true">View</span></a>
+            <div class="show-notes">
+              <div class="show-note"><h4>The brief</h4><p>music cover screen</p></div>
+              <div class="show-note"><h4>What I did</h4><p>full design</p></div>
+              <div class="show-note"><h4>The result</h4><p><a href="https://www.behance.net/marvinthe6th" target="_blank" rel="noopener noreferrer">see on behance</a></p></div>
+            </div>
+          </article>
+          <article class="show-slide" aria-hidden="true" aria-label="Project 6 of 6">
+            <div class="show-info">
+              <p class="show-label"><span aria-hidden="true">✧</span> Project</p>
+              <p class="show-count" aria-hidden="true"><b>06</b><span>/06</span></p>
+              <h3 class="show-title">Project 06</h3>
+              <p class="show-tag">Project type</p>
+              <p class="show-desc">Short description of this project goes here.</p>
+            </div>
+            <a class="snap-media show-media" href="https://www.behance.net/marvinthe6th" target="_blank" rel="noopener noreferrer" aria-label="View Project 06 on Behance (opens in a new tab)"><span class="snap-view" aria-hidden="true">View</span></a>
+            <div class="show-notes">
+              <div class="show-note"><h4>The brief</h4><p>Add the brief for this project.</p></div>
+              <div class="show-note"><h4>What I did</h4><p>Add what you did on this project.</p></div>
+              <div class="show-note"><h4>The result</h4><p>Add the outcome of this project.</p></div>
+            </div>
+          </article>
+          </div>
+          <div class="show-nav">
+            <button class="t-btn" type="button" data-show-prev aria-label="Previous project">←</button>
+            <button class="t-btn" type="button" data-show-next aria-label="Next project">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ About (internal page, shown at #/about) ============ -->
+  <section class="about-page" id="about-page" aria-labelledby="about-title" hidden>
+    <div class="container about-backrow">
+      <a class="about-back" href="#/"><span aria-hidden="true">←</span> Back to home</a>
+    </div>
+    <div class="container about-hero">
+      <div class="about-copy">
+        <p class="about-eyebrow">About</p>
+        <h1 class="about-title" id="about-title">I make pixels behave (most of the time).</h1>
+        <p class="about-lead">
+          Hi, I’m marvin. I design &amp; engineer software products. I genuinely enjoy building software
+          with fun micro-interactions &amp; an ambitious team. In my little time, I’ve designed for fintechs,
+          startups, side projects, failed projects and a few things that worked surprisingly well.
+        </p>
+        <div class="about-actions">
+          <p class="about-status"><span class="about-dot" aria-hidden="true"></span>Available for new projects</p>
+          <a class="about-btn" href="#projects">See selected work <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="about-photo">
+        <img src="work/about-framed.webp" alt="Portrait of Marvin in a tilted photo frame with a round badge" width="1300" height="1500" decoding="async">
+      </figure>
+    </div>
+    <div class="container">
+      <dl class="about-facts">
+        <div><dt>Role</dt><dd>Product designer &amp; Framer developer</dd></div>
+        <div><dt>Shipped at</dt><dd>Novac Payment, Product 7, Gopaddi</dd></div>
+        <div><dt>Focus</dt><dd>Web and mobile products</dd></div>
+        <div><dt>Tools</dt><dd>Figma and Framer</dd></div>
+      </dl>
+    </div>
+
+    <div class="container about-xp">
+      <p class="xp-eyebrow">Experience</p>
+      <div class="xp-main">
+        <h2 class="xp-title">Where I’ve done the work</h2>
+        <ul class="xp-list">
+          <li class="xp-row">
+            <span class="xp-logo xp-logo--tile" aria-hidden="true"><img src="logos/novac-mark.svg" alt="" width="47" height="49"></span>
+            <div class="xp-body">
+              <h3 class="xp-name">Novac Payment <span>· Senior product designer</span></h3>
+              <p class="xp-desc">Payments for African businesses. I designed the product and the website across bulk payouts, bills payment and payment links, from first idea to launch.</p>
+              <a class="xp-link" href="https://www.novacpayment.com/novacpayment" target="_blank" rel="noopener">See the project →</a>
+            </div>
+            <p class="xp-meta">2022 – 2025</p>
+          </li>
+          <li class="xp-row">
+            <span class="xp-logo xp-logo--fill" aria-hidden="true"><img src="logos/gopaddi.svg" alt="" width="44" height="45"></span>
+            <div class="xp-body">
+              <h3 class="xp-name">Gopaddi <span>· Lead designer</span></h3>
+              <p class="xp-desc">Led design for the Gopaddi product and website, taking messy flows and turning them into simple, clear screens.</p>
+              <a class="xp-link" href="https://www.gopaddi.com/en" target="_blank" rel="noopener">See the project →</a>
+            </div>
+            <p class="xp-meta">2021 – 2022</p>
+          </li>
+          <li class="xp-row">
+            <span class="xp-logo xp-logo--tile" aria-hidden="true"><img class="xp-icon" src="logos/product7-mark.webp" alt="" width="192" height="192"></span>
+            <div class="xp-body">
+              <h3 class="xp-name">Product 7 <span>· Product designer</span></h3>
+              <p class="xp-desc">Designed the customer inbox and core product screens for a tool that helps teams talk to their customers.</p>
+              <a class="xp-link" href="https://product7.io/" target="_blank" rel="noopener">See the project →</a>
+            </div>
+            <p class="xp-meta">2020 – 2021</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Contact + footer ============ -->
+  <footer class="contact" id="contact">
+    <div class="container">
+      <h2>Got a project?<br><em>Let's work.</em></h2>
+      <a class="contact-email" href="mailto:Marvinthe6th@gmail.com">Marvinthe6th@gmail.com</a>
+            <nav class="contact-links" aria-label="Footer links">
+        <a href="#projects">Work</a>
+        <a href="#/about">About</a>
+        <a href="https://www.behance.net/marvinthe6th" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/marvin-ibok/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="resume.pdf" download>Download CV</a>
+      </nav>
+
+      <div class="footer-bar">
+        <p>© 2026 marvin wtf</p>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ CV preview ============ -->
+  <div class="cv" id="cv" role="dialog" aria-modal="true" aria-label="Resume preview" hidden>
+    <div class="cv-scroll" id="cv-scroll">
+      <img class="cv-page" src="cv/cv-1.jpg" alt="Resume of Marvin Ibok, Product Designer and Framer Developer" draggable="false">
+    </div>
+    <button class="cv-close" id="cv-close" type="button" aria-label="Close resume preview">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+</body>
+</html>
